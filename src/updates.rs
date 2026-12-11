@@ -43,6 +43,7 @@ pub const CONFIG: UpdateConfig = UpdateConfig {
 /// An updater on the proxy-aware reqwest client, pointed at our own
 /// releases channel ([`UPDATE_REPO`]).
 pub fn updater() -> anyhow::Result<Updater> {
+    crate::proxy::https_ready();
     let mut builder = reqwest::blocking::Client::builder();
     if let Some(proxy) = crate::proxy::reqwest_proxy() {
         builder = builder.proxy(proxy);
