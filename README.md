@@ -28,8 +28,9 @@ engine. In our Linux test it opens in under a second and uses about 200 MB of
 idle RAM, against 1.13 GB for WhatsApp Web.
 
 The interface is available in English, Chinese (Simplified and Traditional),
-Dutch, French, German, Indonesian, Italian, Javanese, Polish, Portuguese
-(Brazil and Portugal), Russian, Spanish, Sundanese, and Turkish.
+Arabic, Czech, Dutch, French, German, Hebrew, Indonesian, Italian, Javanese,
+Polish, Portuguese (Brazil and Portugal), Russian, Spanish, Sundanese, Turkish,
+and Ukrainian.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshot-light.png">

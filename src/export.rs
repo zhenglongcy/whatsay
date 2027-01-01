@@ -251,6 +251,16 @@ fn transcript_line(message: &Message) -> (String, Option<PathBuf>) {
             };
             (Some(format!("[{status}]")), String::new(), None)
         }
+        // The invitation's token stays in the archived protobuf; the export
+        // names the group and keeps the caption, never a join link.
+        Content::GroupInvitation { name, caption, .. } => (
+            Some(match name {
+                Some(name) => format!("[group invitation: {name}]"),
+                None => "[group invitation]".to_owned(),
+            }),
+            caption.clone().unwrap_or_default(),
+            None,
+        ),
         Content::Unsupported { what } => {
             (Some(format!("[unsupported: {what}]")), String::new(), None)
         }
